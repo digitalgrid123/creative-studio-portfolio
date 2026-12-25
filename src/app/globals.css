@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.image-skeleton {
+  overflow: hidden;
+  background: linear-gradient(to bottom right, #e4dcf2, #e9e3dd);
+  animation: image-skeleton-in 400ms ease-out both;
+}
+
+.image-skeleton-sweep {
+  background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.45), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image-skeleton-sweep {
+    animation: image-loading 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes image-skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes image-loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trusted-orbit {
+    animation: trusted-orbit 80s linear infinite;
+  }
+
+  .innovate-card {
+    transition:
+      transform 350ms ease,
+      box-shadow 350ms ease,
+      border-color 350ms ease;
+  }
+
+  .innovate-artwork img,
+  .innovate-rings {
+    transition: transform 650ms ease;
+  }
+
+  @media (hover: hover) {
+    .innovate-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-accent);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .innovate-artwork:hover img {
+      transform: scale(1.04);
+    }
+
+    .innovate-card:hover .innovate-rings {
+      transform: scale(1.08);
+    }
+  }
+}
+
+@keyframes trusted-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 767px) {
+  h2 .condensed-text,
+  h3 .condensed-text {
+    white-space: normal;
+    transform: none !important;
+  }
+}
+
+/* Light is the default. Dark follows the system, or force either with
+   <html data-theme="light"> / <html data-theme="dark">. */
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --foreground: #000000;
+  --surface: #fafafa;
+  --line: rgba(0, 0, 0, 0.1);
+  --line-strong: rgba(0, 0, 0, 0.5);
+  --divider: #000000;
+  --muted: rgba(0, 0, 0, 0.35);
+  --ghost: rgba(0, 0, 0, 0.05);
+  --dot: #e54b1c;
+  --star: #ffb700;
+  --header-bg: rgba(0, 0, 0, 0.15);
+  --header-border: rgba(0, 0, 0, 0.1);
+  --logo-filter: invert(1) hue-rotate(180deg);
+  --ring: #e54b1c;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #0a0a0a;
+    --foreground: #f5f5f5;
+    --surface: #111111;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.25);
+    --divider: rgba(255, 255, 255, 0.3);
+    --muted: rgba(255, 255, 255, 0.4);
+    --ghost: rgba(245, 245, 245, 0.05);
+    --dot: #ea580c;
+    --star: #fbbf24;
+    --header-bg: rgba(255, 255, 255, 0.2);
+    --header-border: rgba(229, 75, 28, 0.1);
+    --logo-filter: none;
+    --ring: #ffffff;
+    --card-bg: #111111;
+    --card-border: rgba(255, 255, 255, 0.08);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --surface: #111111;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.25);
+  --divider: rgba(255, 255, 255, 0.3);
+  --muted: rgba(255, 255, 255, 0.4);
+  --ghost: rgba(245, 245, 245, 0.05);
+  --dot: #ea580c;
+  --star: #fbbf24;
+  --header-bg: rgba(255, 255, 255, 0.2);
+  --header-border: rgba(229, 75, 28, 0.1);
+  --logo-filter: none;
+  --ring: #ffffff;
+  --card-bg: #111111;
+  --card-border: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  /* Theme-aware (swap between light and dark) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-divider: var(--divider);
+  --color-muted: var(--muted);
+  --color-ghost: var(--ghost);
+  --color-dot: var(--dot);
+  --color-star: var(--star);
+  --color-card: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-header: var(--header-bg);
+  --color-header-border: var(--header-border);
+
+  /* Fixed brand colors */
+  --color-accent: #e54b1c;
+  --color-accent-soft: #ff8662;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-sky: #fafbfd;
+
+  /* Layout: max-w-site, px-gutter, max-w-title */
+  --container-site: 1440px;
+  --container-title: 850px;
+  --spacing-gutter: 100px;
+
+  /* Brand neutrals */
+  --color-charcoal: #161616;
+  --color-bone: #f4f3f1;
+  --color-smoke: #d9d9d9;
+  --color-mist: #e9e9e9;
+  --color-night: #141414;
+  --color-canvas: #ebe8e4;
+
+  --tracking-heading: -0.03em;
+  --tracking-label: 0.12em;
+
+  /* Radii: rounded-card, rounded-panel */
+  --radius-card: 28px;
+  --radius-tile: 18px;
+  --radius-panel: 40px;
+
+  /* Fluid type: text-display, text-heading, text-section (size + leading + tracking) */
+  --text-display: clamp(52px, 8vw, 112px);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.04em;
+  --text-heading: clamp(40px, 5vw, 72px);
+  --text-heading--line-height: 0.95;
+  --text-heading--letter-spacing: -0.03em;
+  --text-section: clamp(48px, 6.94vw, 100px);
+  --text-section--line-height: 0.86;
+  --text-section--letter-spacing: -0.03em;
+
+  --font-sans: var(--font-sf-pro), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-sf-pro), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Swap light/dark artwork: <img class="only-light"> / <img class="only-dark"> */
+.only-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .only-dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .only-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .only-dark {
+  display: block;
+}
+
+:root[data-theme="light"] .only-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .only-light {
+  display: block;
+}
+
+/* Sections that stay dark even in light mode (e.g. Featured Projects) */
+.force-dark {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface: #111111;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.25);
+  --divider: rgba(255, 255, 255, 0.3);
+  --muted: rgba(255, 255, 255, 0.4);
+  --dot: #ea580c;
+  --logo-filter: none;
+  color: var(--foreground);
+}
+
+/* The squeezed "condensed" headings keep their full layout width, which would
+   otherwise create a horizontal scrollbar. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Keep browser-autofilled inputs looking like normal inputs (no blue-grey fill). */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-text-fill-color: #111;
+  caret-color: #111;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+/* Admin: pop-up and toast motion (same feel as the destress admin). */
+@keyframes admin-modal-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes admin-pop-in {
+  0% {
+    scale: 0.6;
+    opacity: 0;
+  }
+  70% {
+    scale: 1.06;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+.admin-modal[open] {
+  animation: admin-modal-in 0.4s ease-out both;
+}
+.admin-pop-in {
+  animation: admin-pop-in 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-modal[open],
+  .admin-pop-in {
+    animation: none;
+  }
+}
+
+/* Thin rounded scrollbars in the admin. */
+.admin-scrollbars * {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.2) transparent;
+}
+.admin-scrollbars [data-admin-dark] * {
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
+
+.admin-card-in {
+  animation: admin-modal-in 0.4s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-card-in {
+    animation: none;
+  }
+}
+
+/* Toast countdown bar: shrinks from full width to nothing over the toast's lifetime. */
+@keyframes admin-toast-bar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.admin-toast-bar {
+  animation-name: admin-toast-bar;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-toast-bar {
+    animation: none;
+    display: none;
+  }
+}
