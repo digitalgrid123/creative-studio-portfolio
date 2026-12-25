@@ -6,34 +6,50 @@
   }
 }
 
+/* Image skeleton: follows the light/dark theme through the colour variables. */
 .image-skeleton {
   overflow: hidden;
-  background: linear-gradient(to bottom right, #e4dcf2, #e9e3dd);
-  animation: image-skeleton-in 400ms ease-out both;
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--surface));
+  transition: opacity 500ms ease;
+}
+
+.image-skeleton.is-done {
+  opacity: 0;
 }
 
 .image-skeleton-sweep {
-  background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.45), transparent);
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--foreground) 9%, transparent) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .image-skeleton-sweep {
-    animation: image-loading 1.8s ease-in-out infinite;
+    animation: image-loading 1.6s ease-in-out infinite;
   }
 }
 
-@keyframes image-skeleton-in {
-  from {
-    opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .image-skeleton-sweep {
+    animation: image-pulse 1.6s ease-in-out infinite;
+    transform: none;
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
   }
 }
 
 @keyframes image-loading {
-  from {
-    transform: translateX(-100%);
-  }
   to {
     transform: translateX(100%);
+  }
+}
+
+@keyframes image-pulse {
+  50% {
+    opacity: 0.3;
   }
 }
 

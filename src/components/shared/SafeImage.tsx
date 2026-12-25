@@ -31,61 +31,33 @@ function ImageWithState({
   priority,
   unoptimized,
 }: Props) {
-  const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
-  const [slow, setSlow] = useState(false);
-  const containerRef = useRef<HTMLSpanElement>(null);
+  const [status, setStatus] = useState<"loading" | "loaded" | "error">(src ? "loading" : "error");
   const imageRef = useRef<HTMLImageElement>(null);
 
-  // Lazy images should only start their delay when they approach the viewport.
+  // An image already in the browser cache can finish before React attaches onLoad.
   useEffect(() => {
-    if (status !== "loading") return;
-    const container = containerRef.current;
-    if (!container) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const startTimer = () => {
-      if (timer) return;
-      timer = setTimeout(() => {
-        if (!imageRef.current?.complete) setSlow(true);
-      }, 300);
-    };
-    if (typeof IntersectionObserver === "undefined") {
-      startTimer();
-      return () => clearTimeout(timer);
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          startTimer();
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "200px" },
-    );
-    observer.observe(container);
-    return () => {
-      observer.disconnect();
-      clearTimeout(timer);
-    };
-  }, [status]);
+    const img = imageRef.current;
+    if (img?.complete) setStatus(img.naturalWidth > 0 ? "loaded" : "error");
+  }, []);
 
   return (
     <span
-      ref={containerRef}
       className={`${className.includes("absolute") ? "" : "relative"} block overflow-hidden ${className}`}
       style={style}
+      aria-busy={status === "loading" || undefined}
     >
-      {status === "loading" && slow && (
-        <span aria-hidden="true" className="image-skeleton absolute inset-0">
-          <span className="image-skeleton-sweep absolute inset-0" />
-        </span>
-      )}
       {status === "error" ? (
         <span
           role={alt ? "img" : undefined}
           aria-label={alt ? `${alt} (image unavailable)` : undefined}
           aria-hidden={alt ? undefined : true}
-          className="absolute inset-0 flex items-center justify-center bg-surface p-3 text-center text-xs font-medium text-foreground/60"
+          className="image-skeleton absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center text-xs font-medium text-foreground/45"
         >
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
           <span aria-hidden="true">Image unavailable</span>
         </span>
       ) : (
@@ -103,6 +75,14 @@ function ImageWithState({
           className={imageClassName}
           style={imageStyle}
         />
+      )}
+      {status !== "error" && (
+        <span
+          aria-hidden="true"
+          className={`image-skeleton pointer-events-none absolute inset-0 ${status === "loaded" ? "is-done" : ""}`}
+        >
+          {status === "loading" && <span className="image-skeleton-sweep absolute inset-0" />}
+        </span>
       )}
     </span>
   );
